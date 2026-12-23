@@ -27,7 +27,7 @@
    * **Через Git:** откройте командную строку и выполните:
 
 ```bash
-git clone https://github.com
+git clone https://github.com/ezlovv/cs2-price-scanner.git
 cd cs2-price-scanner
 ```
 
@@ -81,7 +81,7 @@ An asynchronous Python scanner and 24/7 monitor designed to spot CS2 item price 
    * **Via Git:** open your terminal and run:
 
 ```bash
-git clone https://github.com
+git clone https://github.com/ezlovv/cs2-price-scanner.git
 cd cs2-price-scanner
 ```
 
