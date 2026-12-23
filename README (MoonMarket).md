@@ -1,8 +1,8 @@
 # 🎯 CS2 Price Anomaly Scanner & 24/7 Monitor
 
 ![Python](https://shields.io)
-![Asyncio](https://shields.io)
-![Platform](https://shields.io)
+![Playwright](https://shields.io)
+![Telegram](https://shields.io)
 
 🇷🇺 **Русский** | 🇬🇧 **English**
 
