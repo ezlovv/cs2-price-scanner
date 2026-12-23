@@ -119,7 +119,7 @@ async def fetch_market_via_browser(loc: dict) -> list[dict]:
         launch_kwargs = {
             "user_data_dir": "./browser_profile",
             "headless": False,
-            "args": ["--disable-blink-features=AutomationControlled", "--window-position=-32000,-32000"],
+            "args": ["--disable-blink-features=AutomationControlled"],
         }
         if browser_exe:
             launch_kwargs["executable_path"] = browser_exe
