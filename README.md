@@ -1,5 +1,6 @@
 # 🎯 CS2 Price Anomaly Scanner & 24/7 Monitor
 «Делай много из ничего / Building big things from scratch»
+
 🇷🇺 **Русский** | 🇬🇧 **English**
 
 ---
