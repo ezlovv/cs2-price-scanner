@@ -22,21 +22,24 @@
 ### 🚀 Шаг 1. Установка Python и скачивание проекта
 
 1. Установите **Python 3.11+** с официального сайта (при установке обязательно поставьте галочку **Add Python to PATH**).
-2. Откройте командную строку (`Win + R` → напишите `cmd` → Enter) и выполните:
+2. Скачайте проект одним из двух способов:
+   * **Без Git (самый простой):** нажмите сверху зелёную кнопку **`<> Code`** → **`Download ZIP`**, распакуйте архив в любую папку, кликните в **адресную строку Проводника** внутри этой папки, напишите **`cmd`** и нажмите **Enter** (откроется консоль сразу в нужной папке).
+   * **Через Git:** откройте командную строку и выполните:
 
 ```bash
-git clone https://github.com/ezlovv/cs2-price-scanner.git
+git clone https://github.com
 cd cs2-price-scanner
 ```
 
 ### 📦 Шаг 2. Установка зависимостей
 
-Установите необходимые библиотеки и движок браузера:
+В открытом окне командной строки установите необходимые библиотеки и движок браузера:
 
 ```bash
-pip install -r requirements.txt
-python -m playwright install chromium
+py -m pip install -r requirements.txt
+py -m playwright install chromium
 ```
+*(На Linux/macOS вместо `py` используйте `python3`).*
 
 ### 🤖 Шаг 3. Настройка Telegram-бота (по желанию)
 
@@ -50,7 +53,7 @@ python -m playwright install chromium
 Запустите скрипт из папки проекта и следуйте подсказкам в консоли:
 
 ```bash
-python MoonMarket.py
+py MoonMarket.py
 ```
 
 ---
@@ -70,22 +73,25 @@ An asynchronous Python scanner and 24/7 monitor designed to spot CS2 item price 
 
 ---
 
-### 🚀 Step 1. Install Python & Clone the Repo
+### 🚀 Step 1. Install Python & Download the Project
 
 1. Install **Python 3.11+** (make sure **Add Python to PATH** is checked during installation).
-2. Open your terminal and run:
+2. Download the repository using either method:
+   * **Without Git (easiest):** click the green **`<> Code`** button → **`Download ZIP`**, extract the archive, click the **File Explorer address bar** inside the extracted folder, type **`cmd`**, and press **Enter** to open the terminal directly in the project directory.
+   * **Via Git:** open your terminal and run:
 
 ```bash
-git clone https://github.com/ezlovv/cs2-price-scanner.git
+git clone https://github.com
 cd cs2-price-scanner
 ```
 
 ### 📦 Step 2. Install Dependencies
 
 ```bash
-pip install -r requirements.txt
-python -m playwright install chromium
+py -m pip install -r requirements.txt
+py -m playwright install chromium
 ```
+*(Use `python3` instead of `py` on Linux/macOS).*
 
 ### 🤖 Step 3. Configure Telegram Alerts (Optional)
 
@@ -97,5 +103,5 @@ python -m playwright install chromium
 ### ▶️ Step 4. Run
 
 ```bash
-python MoonMarket.py
+py MoonMarket.py
 ```
