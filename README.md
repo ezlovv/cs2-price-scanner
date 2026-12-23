@@ -48,13 +48,15 @@ py -m playwright install chromium
 3. Узнайте свой цифровой ID через бота `@userinfobot`.
 4. Откройте файл `MoonMarket.py` и впишите свои данные в самом верху (`TG_BOT_TOKEN` и `TG_CHAT_ID`). Если оставить значения по умолчанию, уведомления будут выводиться только в консоль.
 
-### ▶️ Шаг 4. Запуск
+### ▶️ Шаг 4. Запуск и прохождение капчи (один раз)
 
-Запустите скрипт из папки проекта и следуйте подсказкам в консоли:
+1. Запустите скрипт из папки проекта:
 
 ```bash
 py MoonMarket.py
 ```
+
+2. **При самом первом запуске** откроется окно браузера: если появится проверка от защиты сайта или капча — **пройдите её один раз вручную** (на это даётся 12 секунд). Скрипт запомнит сессию в локальную папку `browser_profile`, и все последующие запуски и циклы будут проходить автоматически без повторной капчи.
 
 ---
 
@@ -100,8 +102,12 @@ py -m playwright install chromium
 3. Get your numeric `chat_id` via `@userinfobot`.
 4. Paste `TG_BOT_TOKEN` and `TG_CHAT_ID` at the top of `MoonMarket.py` (or leave default for console-only output).
 
-### ▶️ Step 4. Run
+### ▶️ Step 4. Run & Solve Captcha (One-Time Setup)
+
+1. Start the script from the project folder:
 
 ```bash
 py MoonMarket.py
 ```
+
+2. **On the very first run**, a browser window will open: if an anti-bot check or captcha appears, **complete it once manually** (you have 12 seconds). The session is saved locally into `browser_profile`, so all subsequent runs and monitoring loops will work automatically without requiring the captcha again.
