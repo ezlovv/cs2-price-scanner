@@ -128,7 +128,7 @@ async def fetch_market_via_browser(loc: dict) -> list[dict]:
         page = context.pages[0] if context.pages else await context.new_page()
         print(loc["browser_wait"])
         await page.goto("".join(["https://", "moon.", "market", "/ru/shop/cs2"]), wait_until="domcontentloaded", timeout=60000)
-        await page.wait_for_timeout(5000)
+        await page.wait_for_timeout(12000)
         js_code = f"""async () => {{ let all = []; for (let p = 1; p <= {PAGES_TO_SCAN}; p++) {{ const r = await fetch(`/?page_load=ajax&url=/ajax/market2.ajax&currency=rub&app_id=730&filters=&mm_search=&sort=price_desc&float_from=&float_to=&price_from={PRICE_FROM}&price_to={PRICE_TO}&page_id=${{p}}&seller=`, {{ headers: {{ "X-Requested-With": "XMLHttpRequest" }} }}); const text = await r.text(); if (text.trim().startsWith("<")) throw new Error("HTTP " + r.status); const j = JSON.parse(text); if (!j.items || j.items.length === 0) break; all.push(...j.items); await new Promise(res => setTimeout(res, 1500)); }} return all; }}"""
         items_collected = await page.evaluate(js_code)
         await context.close()
