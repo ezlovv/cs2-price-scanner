@@ -96,12 +96,27 @@ def setup_session() -> tuple[dict, bool, float]:
 
 async def send_telegram(client: httpx.AsyncClient, text: str) -> None:
     if not TG_BOT_TOKEN or "ВСТАВЬ" in TG_BOT_TOKEN:
+        print("[TG] Токен не вписан!")
         return
     parts = ["https://", "api.", "telegram.", "org", f"/bot{TG_BOT_TOKEN}/sendMessage"]
     try:
-        await client.post("".join(parts), json={"chat_id": TG_CHAT_ID, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True}, timeout=15.0)
-    except Exception:
-        pass
+        resp = await client.post(
+            "".join(parts),
+            json={
+                "chat_id": str(TG_CHAT_ID).strip(),
+                "text": text,
+                "parse_mode": "HTML",
+                "disable_web_page_preview": True,
+            },
+            timeout=15.0,
+        )
+        if resp.status_code != 200:
+            print(f"[TG Ошибка {resp.status_code}]: {resp.text}")
+        else:
+            print("[TG] Успешно отправлено в Telegram!")
+    except Exception as e:
+        print(f"[TG Сбой соединения]: {e}")
+
 
 async def fetch_market_via_browser(loc: dict) -> list[dict]:
     async with async_playwright() as p:
