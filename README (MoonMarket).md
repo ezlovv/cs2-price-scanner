@@ -1,88 +1,105 @@
+# 🎯 CS2 Price Anomaly Scanner & 24/7 Monitor
 
-CS2 Price Anomaly Scanner & 24/7 Monitor
+![Python](https://shields.io)
+![Asyncio](https://shields.io)
+![Platform](https://shields.io)
 
-🇷🇺 Русский | 🇬🇧 English
+🇷🇺 **Русский** | 🇬🇧 **English**
 
-🇷🇺 Подробная инструкция для новичков (с нуля)
+---
 
-Асинхронный парсер и 24/7-монитор ценовых расхождений на скины CS2 между сторонними маркетплейсами и Steam Community Market.
+## 🇷🇺 Подробная инструкция для новичков (с нуля)
 
-Возможности
+Асинхронный парсер и 24/7-монитор ценовых расхождений на скины CS2 между сторонними маркетплейсами и торговой площадкой Steam.
 
-• Интерактивный запуск (MoonMarket.py): при старте скрипт сам предлагает выбрать язык и валюту (Россия / RUB или USA / USDT), режим работы (разовый скан или бесконечный мониторинг каждые 5 минут) и нужный минимальный множитель выгоды (например, x1.5 или x2.0).
-• Автоопределение браузера и обход защиты: автоматически находит установленный браузер на ПК (Chrome, Edge, Яндекс Браузер) и собирает свежие данные в фоновом режиме без лишних файлов на диске.
-• Верификация через Steam API и Telegram-уведомления: проверяет актуальную минимальную цену лота в Steam и отправляет готовые карточки находок в консоль и Telegram.
+### ✨ Возможности
+* **Интерактивный запуск (`MoonMarket.py`)** — выбор языка и валюты (**Россия / RUB** или **USA / USDT**), режима работы (разовый скан или бесконечный мониторинг каждые 5 минут) и минимального множителя выгоды (`x1.5`, `x2.0` и т.д.) прямо при старте.
+* **Автоопределение браузера и обход защиты** — автоматически находит установленный браузер на ПК (Chrome, Edge, Яндекс Браузер) и собирает данные в фоновом режиме без лишних файлов на диске.
+* **Верификация через Steam API и Telegram** — проверяет реальную минимальную цену (`lowest_price`) в Steam и присылает готовые карточки находок в консоль и Telegram.
 
-Планы развития (Roadmap)
+### 🗺️ Планы развития (Roadmap)
+* Подключение новых парсеров под другие популярные CS2-маркетплейсы (**Lis-Skins**, **Market CSGO**, **Skinport**, **Buff163**) с единым меню запуска.
+* Прямой P2P-арбитраж между несколькими сторонними площадками в реальном времени.
 
-• Подключение новых парсеров под другие популярные CS2-маркетплейсы (Lis-Skins, Market CSGO, Skinport, Buff163 и др.) с единым интерфейсом запуска.
-• Сравнение цен напрямую между несколькими сторонними площадками в реальном времени (P2P-арбитраж).
+---
 
-Шаг 1. Установка Python и скачивание проекта
+### 🚀 Шаг 1. Установка Python и скачивание проекта
 
-1. Установите Python 3.11+ с официального сайта (при установке обязательно поставьте галочку Add Python to PATH).
-2. Откройте командную строку (Win + R -> cmd -> Enter) и выполните:
-bash
-git clone https://github.com/ezlovv/cs2-price-scanner.git
+1. Установите **Python 3.11+** с официального сайта (при установке обязательно поставьте галочку **Add Python to PATH**).
+2. Откройте командную строку (`Win + R` → напишите `cmd` → Enter) и выполните:
+
+```bash
+git clone https://github.com
 cd cs2-price-scanner
+```
 
-Шаг 2. Установка зависимостей
+### 📦 Шаг 2. Установка зависимостей
 
 Установите необходимые библиотеки и движок браузера:
-bash
+
+```bash
 pip install -r requirements.txt
 python -m playwright install chromium
+```
 
-Шаг 3. Настройка Telegram-бота (по желанию)
+### 🤖 Шаг 3. Настройка Telegram-бота (по желанию)
 
-1. В Telegram откройте @BotFather, отправьте /newbot, придумайте имя и скопируйте токен бота.
-2. Напишите своему новому боту /start.
-3. Узнайте свой цифровой ID через @userinfobot.
-4. Впишите TG_BOT_TOKEN и TG_CHAT_ID в самом верху файла MoonMarket.py (если оставить значения по умолчанию, уведомления будут выводиться только в консоль).
+1. В Telegram откройте `@BotFather`, отправьте `/newbot`, придумайте имя и скопируйте **токен бота**.
+2. Перейдите в своего нового бота и нажмите кнопку **Запустить (`/start`)**.
+3. Узнайте свой цифровой ID через бота `@userinfobot`.
+4. Откройте файл `MoonMarket.py` и впишите свои данные в самом верху (`TG_BOT_TOKEN` и `TG_CHAT_ID`). Если оставить значения по умолчанию, уведомления будут выводиться только в консоль.
 
-Шаг 4. Запуск
+### ▶️ Шаг 4. Запуск
 
 Запустите скрипт из папки проекта и следуйте подсказкам в консоли:
-bash
-python MoonMarket.py
 
-🇬🇧 Step-by-Step Beginner Guide
+```bash
+python MoonMarket.py
+```
+
+---
+
+## 🇬🇧 Step-by-Step Beginner Guide
 
 An asynchronous Python scanner and 24/7 monitor designed to spot CS2 item price gaps between third-party marketplaces and the Steam Community Market.
 
-Features
+### ✨ Features
+* **Interactive CLI Setup (`MoonMarket.py`)** — choose language & currency (**Russia / RUB** or **USA / USDT**), operation mode (single scan or 24/7 background loop every 5 minutes), and custom minimum profit multiplier right on startup.
+* **Automatic Browser Detection** — automatically locates installed browsers (Chrome, Edge, Yandex) to pass anti-bot checks and fetch live listings with zero clutter files left on disk.
+* **Live Steam Verification & Telegram Alerts** — validates real-time `lowest_price` listings via Steam API and sends clean cards to the console and Telegram.
 
-• Interactive CLI Setup (MoonMarket.py): choose language & currency (Russia / RUB or USA / USDT), operation mode (single scan or 24/7 background loop every 5 minutes), and custom minimum profit multiplier right on startup.
-• Automatic Browser Detection: automatically locates installed browsers (Chrome, Edge, Yandex) to pass anti-bot checks and fetch live listings with zero clutter files left on disk.
-• Live Steam Verification & Telegram Alerts: validates real-time lowest_price listings via Steam API and prints clean cards to the console and Telegram.
+### 🗺️ Roadmap
+* Add modular parsers for additional CS2 marketplaces (**Lis-Skins**, **Market CSGO**, **Skinport**, **Buff163**) under a unified CLI launcher.
+* Real-time cross-market price comparison between third-party platforms.
 
-Roadmap
+---
 
-• Add modular parsers for additional CS2 marketplaces (Lis-Skins, Market CSGO, Skinport, Buff163, etc.) under a unified CLI launcher.
-• Real-time cross-market price comparison between third-party platforms.
+### 🚀 Step 1. Install Python & Clone the Repo
 
-Step 1. Install Python & Clone the Repo
-
-1. Install Python 3.11+ (make sure Add Python to PATH is checked during installation).
+1. Install **Python 3.11+** (make sure **Add Python to PATH** is checked during installation).
 2. Open your terminal and run:
-bash
-git clone https://github.com/ezlovv/cs2-price-scanner.git
+
+```bash
+git clone https://github.com
 cd cs2-price-scanner
+```
 
-Step 2. Install Dependencies
+### 📦 Step 2. Install Dependencies
 
-bash
+```bash
 pip install -r requirements.txt
 python -m playwright install chromium
+```
 
-Step 3. Configure Telegram Alerts (Optional)
+### 🤖 Step 3. Configure Telegram Alerts (Optional)
 
-1. Create a bot via @BotFather on Telegram and copy the Bot Token.
-2. Send /start to your newly created bot.
-3. Get your numeric chat_id via @userinfobot.
-4. Paste TG_BOT_TOKEN and TG_CHAT_ID at the top of MoonMarket.py (or leave default for console-only output).
+1. Create a bot via `@BotFather` on Telegram and copy the **Bot Token**.
+2. Send `/start` to your newly created bot.
+3. Get your numeric `chat_id` via `@userinfobot`.
+4. Paste `TG_BOT_TOKEN` and `TG_CHAT_ID` at the top of `MoonMarket.py` (or leave default for console-only output).
 
-Step 4. Run
+### ▶️ Step 4. Run
 
-bash
+```bash
 python MoonMarket.py
+```
