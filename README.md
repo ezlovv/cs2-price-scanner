@@ -1,79 +1,53 @@
-# CS2 Market Price Arbitrage & Anomaly Scanner
+# CS2 Price Anomaly Scanner
 
 🇷🇺 **Русский** | 🇬🇧 **English**
 
 ---
 
-## 🇷🇺 Описание проекта
+## 🇷🇺 О проекте
 
-Асинхронный Python-парсер для поиска ценовых расхождений и недооценённых скинов CS2 между сторонними маркетплейсами и торговой площадкой Steam.
+Асинхронный инструмент на Python для поиска расхождений цен скинов CS2 между маркетплейсами и Steam (поддерживает работу как в **RUB**, так и в **USD**).
 
-### Основные возможности
-- **Асинхронный сбор данных (`httpx`, `asyncio`)**: быстрая загрузка сводной базы рыночных цен CS2 (27 000+ предметов) в рублях и обработка выгрузок маркетплейсов.
-- **Поиск ценовых аномалий**: автоматическая нормализация валют (`USD -> RUB`), расчёт множителя выгоды и сортировка самых выгодных позиций.
-- **Точечная верификация через Steam API**: проверка актуальной минимальной цены (`lowest_price`) на торговой площадке Steam с соблюдением задержек во избежание лимитов (rate-limit).
-- **Экспорт отчётов**: автоматическое сохранение отсортированного списка найденных связок в текстовый файл `deals.txt`.
+### Возможности
+- **Мультивалютность (`RUB` / `USD`)**: переключение валюты базы и Steam API в одной переменной `CURRENCY` в начале скрипта.
+- **Асинхронный парсинг**: быстрая загрузка сводного каталога цен CS2 (27 000+ предметов) через `httpx` и `asyncio`.
+- **Верификация в Steam**: проверка актуальной минимальной цены лота с учётом пауз между запросами и сохранение отчёта в `deals.txt`.
 
-### Стек технологий
-- **Python 3.11+**
-- **`httpx`** — асинхронные HTTP-запросы
-- **`asyncio`** — конкурентное выполнение и управление паузами
+### Запуск
 
-### Как установить и запустить
-
-1. Клонируйте репозиторий и перейдите в папку проекта:
+1. Скачайте проект и установите зависимости:
 ```bash
-git clone https://github.com/ezlovv/cs2-price-scanner.git
+git clone https://github.com
 cd cs2-price-scanner
-```
-
-2. Установите зависимости:
-```bash
 pip install -r requirements.txt
 ```
 
-3. Подготовьте данные маркетплейса: поместите JSON-выгрузку лотов маркетплейса в корень проекта под именем `moon_items.json` (каждый объект должен содержать поля `name` и `price`).
-
-4. Запустите сканер:
+2. Выберите нужную валюту в файле `parser.py` (`CURRENCY = "RUB"` или `CURRENCY = "USD"`), положите файл выгрузки `moon_items.json` в папку проекта и запустите:
 ```bash
 python parser.py
 ```
-После завершения работы скрипт выведет топ найденных связок в консоль и сохранит полный отчёт в файл `deals.txt`.
 
 ---
 
-## 🇬🇧 Project Overview
+## 🇬🇧 Overview
 
-An asynchronous Python parser and analyzer designed to detect price discrepancies and undervalued CS2 items between third-party marketplaces and the Steam Community Market.
+An asynchronous Python tool for spotting CS2 item price gaps between third-party marketplaces and Steam, with built-in support for both **USD** and **RUB**.
 
-### Key Features
-- **Asynchronous Data Fetching (`httpx`, `asyncio`)**: fast retrieval of aggregated CS2 market price databases (27,000+ items) and marketplace item dumps.
-- **Price Anomaly Detection**: automatic currency normalization (`USD` to `RUB`), profit margin calculation, and ranking by price multiplier.
-- **Live Steam Market Verification**: targeted validation of real-time `lowest_price` listings via the Steam Community Market API with built-in rate-limit delays.
-- **Automated Reporting**: exports sorted arbitrage opportunities directly into `deals.txt`.
+### Features
+- **Multi-Currency Mode (`USD` / `RUB`)**: switch between US Dollars and Russian Rubles via a single `CURRENCY` setting at the top of `parser.py`.
+- **Async Price Aggregation**: fetches 27,000+ CS2 market reference prices using `httpx` and `asyncio`.
+- **Live Steam Verification**: checks real-time `lowest_price` listings via Steam's endpoint with rate-limit delays and saves ranked results to `deals.txt`.
 
-### Tech Stack
-- **Python 3.11+**
-- **`httpx`** — async HTTP client
-- **`asyncio`** — asynchronous execution and rate-limit handling
+### Quick Start
 
-### Installation & Usage
-
-1. Clone the repository:
+1. Clone the repository and install dependencies:
 ```bash
-git clone https://github.com/ezlovv/cs2-price-scanner.git
+git clone https://github.com
 cd cs2-price-scanner
-```
-
-2. Install dependencies:
-```bash
 pip install -r requirements.txt
 ```
 
-3. Prepare marketplace data: place your marketplace items JSON dump in the project root as `moon_items.json` (each item object should contain `name` and `price` fields).
-
-4. Run the scanner:
+2. Set `CURRENCY = "USD"` (or `"RUB"`) inside `parser.py`, place your marketplace JSON dump as `moon_items.json` in the root folder, and run:
 ```bash
 python parser.py
 ```
-The script will print the top price discrepancies to the console and save the full report to `deals.txt`.
